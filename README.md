@@ -22,7 +22,7 @@ and the evidence behind it.
 
 ### Upload flows
 
-![Upload flows](docs/screenshots/upload.png)
+![Upload flows](Screenshot 2026-12-08 234643.png)
 
 ### Analysis results
 
