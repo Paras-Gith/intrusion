@@ -178,6 +178,13 @@ def make_preprocessor() -> ColumnTransformer:
     )
 
 
+def densify_matrix(matrix: Any) -> np.ndarray:
+    """Return a dense floating-point array from a transformer result."""
+    if hasattr(matrix, "toarray"):
+        matrix = matrix.toarray()
+    return np.asarray(matrix, dtype=np.float64)
+
+
 def transform_features(features: pd.DataFrame, preprocessor: ColumnTransformer) -> np.ndarray:
     """Transform named flow features, allowing unseen category values."""
     expected = set(FEATURE_COLUMNS)
@@ -217,8 +224,8 @@ def prepare_dataset(
     )
 
     preprocessor = make_preprocessor()
-    X_train = preprocessor.fit_transform(feature_frame.iloc[train_indices])
-    X_test = preprocessor.transform(feature_frame.iloc[test_indices])
+    X_train = densify_matrix(preprocessor.fit_transform(feature_frame.iloc[train_indices]))
+    X_test = densify_matrix(preprocessor.transform(feature_frame.iloc[test_indices]))
     feature_names = preprocessor.get_feature_names_out().tolist()
 
     processed_dir.mkdir(parents=True, exist_ok=True)

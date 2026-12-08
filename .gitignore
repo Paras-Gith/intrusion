@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 .venv/
 __pycache__/
 data/history.sqlite3
@@ -6,3 +7,33 @@ uploads/
 tmp_uploads/
 *.upload
 *.tmp.csv
+=======
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# Environment variables
+.env
+
+# Logs
+*.log
+
+# Data files (optional)
+data/raw/
+data/processed/
+
+# OS files
+.DS_Store
+Thumbs.db
+>>>>>>> 514892b39de7c49454c70b745ae129c184d8253c

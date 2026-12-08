@@ -17,7 +17,9 @@ def test_health_route_does_not_load_model_assets(
     monkeypatch.setattr(
         dashboard,
         "_cached_asset",
-        lambda *_args: pytest.fail("health route loaded a model asset"),
+        lambda *args: pytest.fail(
+            f"health route loaded a model asset: {args!r}"
+        ),
     )
     app = create_app(
         {
@@ -36,7 +38,11 @@ def test_health_route_does_not_load_model_assets(
 def test_database_migration_adds_upload_counts_and_detail_cache(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(dashboard, "IntrusionService", lambda *_args: object())
+    monkeypatch.setattr(
+        dashboard,
+        "IntrusionService",
+        lambda *args: object() if not args else object(),
+    )
     database_path = tmp_path / "legacy.sqlite3"
     with sqlite3.connect(database_path) as connection:
         connection.executescript(
@@ -90,7 +96,11 @@ def test_database_migration_adds_upload_counts_and_detail_cache(
 def test_delete_batch_removes_only_selected_history_and_charts(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(dashboard, "IntrusionService", lambda *_args: object())
+    monkeypatch.setattr(
+        dashboard,
+        "IntrusionService",
+        lambda *args: object() if not args else object(),
+    )
     database_path = tmp_path / "history.sqlite3"
     generated_dir = tmp_path / "generated"
     app = create_app(
