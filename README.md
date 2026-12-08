@@ -22,7 +22,7 @@ and the evidence behind it.
 
 ### Upload flows
 
-![Upload flows](Screenshot 2026-12-08 234643.png)
+![Upload flows]([Screenshot 2026-12-08 234643.png](https://github.com/Paras-Gith/intrusion/blob/2978a4b652505c1a86752a08409681c08ecd69fb/Screenshot%202026-12-08%20234643.png))
 
 ### Analysis results
 
