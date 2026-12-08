@@ -26,19 +26,22 @@ and the evidence behind it.
 
 ### Analysis results
 
-![Analysis results](docs/screenshots/results.png)
+![image alt](https://github.com/Paras-Gith/intrusion/blob/e660e3d1a591334d63148a5b9388b439b14134c1/an.png)
 
 ### Flow details and explanations
 
-![Flow details](docs/screenshots/flow-details.png)
+![image alt](https://github.com/Paras-Gith/intrusion/blob/e660e3d1a591334d63148a5b9388b439b14134c1/f1.png)
+![image alt](https://github.com/Paras-Gith/intrusion/blob/e660e3d1a591334d63148a5b9388b439b14134c1/f2.png)
+![image alt](https://github.com/Paras-Gith/intrusion/blob/e660e3d1a591334d63148a5b9388b439b14134c1/f3.png)
+
 
 ### Upload history
 
-![Upload history](docs/screenshots/history.png)
+![image alt](https://github.com/Paras-Gith/intrusion/blob/e660e3d1a591334d63148a5b9388b439b14134c1/his.png)
 
 ### Detection summary
 
-![Detection summary](docs/screenshots/summary.png)
+![image alt](https://github.com/Paras-Gith/intrusion/blob/07282dbae051f9d746a60c91db4627d7830d4c46/sum.png)
 
 ## Dashboard Features
 
