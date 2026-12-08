@@ -1,0 +1,139 @@
+{
+  "row_index": 0,
+  "ground_truth": "normal",
+  "prediction": "Normal",
+  "prediction_index": 0,
+  "confidence": 0.9985491633415222,
+  "binary_prediction": 0,
+  "shap_class_base_value": 2.6023316383361816,
+  "top_shap_features": [
+    {
+      "feature": "src_bytes",
+      "shap_value": 1.4085822105407715,
+      "transformed_value": -0.05293896765702491
+    },
+    {
+      "feature": "count",
+      "shap_value": 0.4889146387577057,
+      "transformed_value": -0.7201899279121127
+    },
+    {
+      "feature": "dst_bytes",
+      "shap_value": -0.2957141697406769,
+      "transformed_value": -0.04082732286856655
+    },
+    {
+      "feature": "dst_host_same_src_port_rate",
+      "shap_value": 0.2957130968570709,
+      "transformed_value": 0.06965288572251804
+    },
+    {
+      "feature": "dst_host_rerror_rate",
+      "shap_value": -0.2172890603542328,
+      "transformed_value": -0.22065457083818418
+    },
+    {
+      "feature": "dst_host_count",
+      "shap_value": 0.20726589858531952,
+      "transformed_value": -0.3284699276601139
+    },
+    {
+      "feature": "service_private",
+      "shap_value": 0.1946048140525818,
+      "transformed_value": 0.0
+    },
+    {
+      "feature": "hot",
+      "shap_value": 0.16031238436698914,
+      "transformed_value": -0.0912333549664943
+    },
+    {
+      "feature": "dst_host_srv_count",
+      "shap_value": -0.15617570281028748,
+      "transformed_value": -0.812114190351972
+    },
+    {
+      "feature": "dst_host_diff_srv_rate",
+      "shap_value": 0.13209262490272522,
+      "transformed_value": -0.27962362421918496
+    },
+    {
+      "feature": "service_ecr_i",
+      "shap_value": 0.09225240349769592,
+      "transformed_value": 0.0
+    },
+    {
+      "feature": "protocol_type_icmp",
+      "shap_value": 0.08026444911956787,
+      "transformed_value": 0.0
+    }
+  ],
+  "lime_features": [
+    {
+      "feature": "count",
+      "weight": -0.056818730871407604
+    },
+    {
+      "feature": "dst_host_diff_srv_rate",
+      "weight": -0.04980756091441658
+    },
+    {
+      "feature": "dst_host_same_srv_rate",
+      "weight": 0.04043706401536193
+    },
+    {
+      "feature": "dst_host_srv_count",
+      "weight": 0.03935780350884736
+    },
+    {
+      "feature": "dst_host_rerror_rate",
+      "weight": -0.03920887971573527
+    },
+    {
+      "feature": "dst_host_count",
+      "weight": -0.02656574718903561
+    },
+    {
+      "feature": "diff_srv_rate",
+      "weight": 0.021429763298866224
+    },
+    {
+      "feature": "service_ftp_data",
+      "weight": 0.018706499633191633
+    },
+    {
+      "feature": "protocol_type_tcp",
+      "weight": 0.01783307991960152
+    },
+    {
+      "feature": "same_srv_rate",
+      "weight": 0.014203394657181408
+    },
+    {
+      "feature": "flag_S0",
+      "weight": 0.009040863296313732
+    },
+    {
+      "feature": "srv_rerror_rate",
+      "weight": -0.00033266458689502795
+    }
+  ],
+  "fidelity": {
+    "samples": 25,
+    "features_masked_per_flow": 3,
+    "prediction_flips": 2,
+    "flip_rate": 0.08
+  },
+  "latency": {
+    "flows": 25,
+    "tree_shap_ms_per_flow": 1.2263399999937974,
+    "lime_ms_per_flow": 8.279535999754444,
+    "combined_ms_per_flow": 9.505875999748241,
+    "lime_perturbation_samples": 500
+  },
+  "plots": {
+    "global_importance": "C:\\Users\\Asus\\Desktop\\cyber\\reports\\xai\\shap_global_importance.png",
+    "waterfall": "C:\\Users\\Asus\\Desktop\\cyber\\reports\\xai\\flow_0_shap_waterfall.png",
+    "lime": "C:\\Users\\Asus\\Desktop\\cyber\\reports\\xai\\flow_0_lime.png"
+  }
+}

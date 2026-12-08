@@ -1,0 +1,134 @@
+{
+  "generated_at_utc": "2026-11-29T17:12:08+00:00",
+  "dataset": "C:\\Users\\Asus\\Desktop\\cyber\\KDDTrain+_20Percent.txt",
+  "selected_models": {
+    "binary": {
+      "model": "xgboost",
+      "validation_macro_f1": 0.9977569396592099,
+      "selection_metric": "validation_macro_f1"
+    },
+    "five_class": {
+      "model": "xgboost",
+      "validation_macro_f1": 0.9194129693489982,
+      "selection_metric": "validation_macro_f1"
+    }
+  },
+  "metrics": [
+    {
+      "model": "decision_tree",
+      "task": "binary",
+      "validation_macro_f1": 0.996014,
+      "accuracy": 0.997023,
+      "precision": 0.995752,
+      "recall": 0.997871,
+      "f1": 0.996811,
+      "false_positive_rate": 0.003717
+    },
+    {
+      "model": "logistic_regression",
+      "task": "binary",
+      "validation_macro_f1": 0.971583,
+      "accuracy": 0.973606,
+      "precision": 0.977175,
+      "recall": 0.965943,
+      "f1": 0.971526,
+      "false_positive_rate": 0.019703
+    },
+    {
+      "model": "random_forest",
+      "task": "binary",
+      "validation_macro_f1": 0.997258,
+      "accuracy": 0.997222,
+      "precision": 0.999572,
+      "recall": 0.994466,
+      "f1": 0.997012,
+      "false_positive_rate": 0.000372
+    },
+    {
+      "model": "xgboost",
+      "task": "binary",
+      "validation_macro_f1": 0.997757,
+      "accuracy": 0.998015,
+      "precision": 0.999146,
+      "recall": 0.996594,
+      "f1": 0.997869,
+      "false_positive_rate": 0.000743
+    },
+    {
+      "model": "decision_tree",
+      "task": "five_class",
+      "validation_macro_f1": 0.778532,
+      "accuracy": 0.995039,
+      "precision": 0.789484,
+      "recall": 0.777558,
+      "f1": 0.783257,
+      "false_positive_rate": 0.001556
+    },
+    {
+      "model": "logistic_regression",
+      "task": "five_class",
+      "validation_macro_f1": 0.899515,
+      "accuracy": 0.987696,
+      "precision": 0.752897,
+      "recall": 0.762873,
+      "f1": 0.757483,
+      "false_positive_rate": 0.004278
+    },
+    {
+      "model": "random_forest",
+      "task": "five_class",
+      "validation_macro_f1": 0.916274,
+      "accuracy": 0.996825,
+      "precision": 0.793762,
+      "recall": 0.777276,
+      "f1": 0.785245,
+      "false_positive_rate": 0.001317
+    },
+    {
+      "model": "xgboost",
+      "task": "five_class",
+      "validation_macro_f1": 0.919413,
+      "accuracy": 0.997817,
+      "precision": 0.798894,
+      "recall": 0.784113,
+      "f1": 0.791238,
+      "false_positive_rate": 0.00085
+    }
+  ],
+  "fidelity": {
+    "samples": 25,
+    "features_masked_per_flow": 3,
+    "prediction_flips": 2,
+    "flip_rate": 0.08
+  },
+  "latency": {
+    "flows": 25,
+    "tree_shap_ms_per_flow": 1.2263399999937974,
+    "lime_ms_per_flow": 8.279535999754444,
+    "combined_ms_per_flow": 9.505875999748241,
+    "lime_perturbation_samples": 500
+  },
+  "example_alert": "Normal flow classification (99.9% confidence): bytes sent from source to destination was high (491) (supported the predicted class); recent connections to this host was low (2) (supported the predicted class); bytes sent from destination to source was low (0) (weighed against the predicted class).",
+  "figures": {
+    "confusion_matrices": [
+      "reports/figures/decision_tree_binary_confusion_matrix.png",
+      "reports/figures/decision_tree_five_class_confusion_matrix.png",
+      "reports/figures/logistic_regression_binary_confusion_matrix.png",
+      "reports/figures/logistic_regression_five_class_confusion_matrix.png",
+      "reports/figures/random_forest_binary_confusion_matrix.png",
+      "reports/figures/random_forest_five_class_confusion_matrix.png",
+      "reports/figures/xgboost_binary_confusion_matrix.png",
+      "reports/figures/xgboost_five_class_confusion_matrix.png"
+    ],
+    "shap_global_importance": "reports/xai/shap_global_importance.png",
+    "shap_class_summaries": [
+      "reports/xai/shap_summary_dos.png",
+      "reports/xai/shap_summary_normal.png",
+      "reports/xai/shap_summary_probe.png",
+      "reports/xai/shap_summary_r2l.png",
+      "reports/xai/shap_summary_u2r.png"
+    ],
+    "local_waterfall": "reports/xai/flow_0_shap_waterfall.png",
+    "local_lime": "reports/xai/flow_0_lime.png"
+  }
+}

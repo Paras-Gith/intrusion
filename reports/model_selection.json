@@ -1,0 +1,12 @@
+{
+  "binary": {
+    "model": "xgboost",
+    "validation_macro_f1": 0.9977569396592099,
+    "selection_metric": "validation_macro_f1"
+  },
+  "five_class": {
+    "model": "xgboost",
+    "validation_macro_f1": 0.9194129693489982,
+    "selection_metric": "validation_macro_f1"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "row_index": 2,
+  "ground_truth": "neptune",
+  "prediction": "DoS",
+  "prediction_index": 1,
+  "confidence": 0.9999940395355225,
+  "binary_prediction": 1,
+  "shap_class_base_value": 2.0020370483398438,
+  "top_shap_features": [
+    {
+      "feature": "dst_host_serror_rate",
+      "shap_value": 1.9237637519836426,
+      "transformed_value": 1.6068388926282278
+    },
+    {
+      "feature": "count",
+      "shap_value": 1.0670019388198853,
+      "transformed_value": 0.33547623302972546
+    },
+    {
+      "feature": "flag_S0",
+      "shap_value": 0.9862614870071411,
+      "transformed_value": 1.0
+    },
+    {
+      "feature": "same_srv_rate",
+      "shap_value": 0.8227571249008179,
+      "transformed_value": -1.3874374296351861
+    },
+    {
+      "feature": "serror_rate",
+      "shap_value": 0.6523951292037964,
+      "transformed_value": 1.5983524113510486
+    },
+    {
+      "feature": "diff_srv_rate",
+      "shap_value": 0.43222928047180176,
+      "transformed_value": 0.043458643885689575
+    },
+    {
+      "feature": "dst_host_same_src_port_rate",
+      "shap_value": 0.2865983843803406,
+      "transformed_value": -0.48030328724930604
+    },
+    {
+      "feature": "srv_count",
+      "shap_value": 0.26463714241981506,
+      "transformed_value": -0.2987901395570163
+    },
+    {
+      "feature": "service_private",
+      "shap_value": 0.18942131102085114,
+      "transformed_value": 1.0
+    },
+    {
+      "feature": "dst_host_srv_diff_host_rate",
+      "shap_value": 0.18359331786632538,
+      "transformed_value": -0.28713677453280617
+    },
+    {
+      "feature": "flag_SF",
+      "shap_value": 0.17305296659469604,
+      "transformed_value": 0.0
+    },
+    {
+      "feature": "dst_bytes",
+      "shap_value": 0.1555752158164978,
+      "transformed_value": -0.04082732286856655
+    }
+  ],
+  "lime_features": [
+    {
+      "feature": "count",
+      "weight": 0.05894194972040427
+    },
+    {
+      "feature": "same_srv_rate",
+      "weight": -0.052058097374045514
+    },
+    {
+      "feature": "dst_host_srv_diff_host_rate",
+      "weight": -0.04150022487601479
+    },
+    {
+      "feature": "dst_host_serror_rate",
+      "weight": 0.03199651940936135
+    },
+    {
+      "feature": "flag_SF",
+      "weight": -0.02607021317891611
+    },
+    {
+      "feature": "dst_host_same_src_port_rate",
+      "weight": -0.02513872256573186
+    },
+    {
+      "feature": "service_http",
+      "weight": 0.020717818706046238
+    },
+    {
+      "feature": "flag_S0",
+      "weight": 0.01601494509940133
+    },
+    {
+      "feature": "dst_host_rerror_rate",
+      "weight": 0.013534026984284058
+    },
+    {
+      "feature": "service_private",
+      "weight": -0.00998824858500942
+    },
+    {
+      "feature": "srv_serror_rate",
+      "weight": -0.009951997284416411
+    },
+    {
+      "feature": "dst_host_srv_serror_rate",
+      "weight": 0.005993798539271731
+    }
+  ],
+  "fidelity": {
+    "samples": 25,
+    "features_masked_per_flow": 3,
+    "prediction_flips": 1,
+    "flip_rate": 0.04
+  },
+  "latency": {
+    "flows": 25,
+    "tree_shap_ms_per_flow": 2.742943999619456,
+    "lime_ms_per_flow": 9.890663999685785,
+    "combined_ms_per_flow": 12.63360799930524,
+    "lime_perturbation_samples": 500
+  },
+  "plots": {
+    "global_importance": "C:\\Users\\Asus\\Desktop\\cyber\\reports\\xai\\shap_global_importance.png",
+    "waterfall": "C:\\Users\\Asus\\Desktop\\cyber\\reports\\xai\\flow_2_shap_waterfall.png",
+    "lime": "C:\\Users\\Asus\\Desktop\\cyber\\reports\\xai\\flow_2_lime.png"
+  }
+}

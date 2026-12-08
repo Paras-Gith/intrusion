@@ -1,0 +1,8 @@
+{
+  "row_index": 0,
+  "prediction": "Normal",
+  "confidence": 0.9985491633415222,
+  "top_k": 3,
+  "alert": "Normal flow classification (99.9% confidence): bytes sent from source to destination was high (491) (supported the predicted class); recent connections to this host was low (2) (supported the predicted class); bytes sent from destination to source was low (0) (weighed against the predicted class).",
+  "thresholds_path": "C:\\Users\\Asus\\Desktop\\cyber\\models\\feature_thresholds.json"
+}

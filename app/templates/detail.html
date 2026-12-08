@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Flow {{ flow.id }} · Explainable IDS{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <a href="{{ url_for('batch_results', batch_id=flow.batch_id) }}" class="text-decoration-none">&larr; Back to upload results</a>
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mt-3">
+    <div>
+      <span class="eyebrow">FLOW {{ flow.row_index }}</span>
+      <h1 class="h2 mt-2 mb-0">Prediction explanation</h1>
+    </div>
+    <span class="badge fs-6 text-bg-{{ 'success' if flow.prediction == 'Normal' else 'danger' }}">{{ flow.prediction }} · {{ "%.2f"|format(flow.confidence * 100) }}%</span>
+  </div>
+</div>
+<div class="alert alert-{{ 'success' if flow.prediction == 'Normal' else 'warning' }}">
+  <strong>Alert:</strong> {{ flow.alert }}
+</div>
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+      <h2 class="h5 mb-0 me-2">Triage guidance</h2>
+      <span class="badge text-bg-{{ assessment.badge_class }}">{{ assessment.severity }} threat</span>
+      <span class="badge text-bg-dark">{{ assessment.priority }}</span>
+    </div>
+    <p class="mb-2"><strong>Suggested first response:</strong> {{ assessment.recommended_action }}</p>
+    <p class="small text-secondary mb-0">This is class-based guidance from the model prediction, not a confirmed incident. Verify evidence and service impact before taking action; the dashboard does not automatically block or change network traffic.</p>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-xl-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <div class="graph-heading">
+          <h2 class="h5 mb-0">TreeSHAP waterfall</h2>
+          <div class="graph-controls btn-group btn-group-sm" role="group" aria-label="TreeSHAP graph zoom controls" data-graph-target="shapGraph">
+            <button class="btn btn-outline-secondary" type="button" data-zoom-action="out" aria-label="Zoom out TreeSHAP graph" title="Zoom out">-</button>
+            <button class="btn btn-outline-secondary" type="button" data-zoom-action="in" aria-label="Zoom in TreeSHAP graph" title="Zoom in">+</button>
+            <button class="btn btn-outline-secondary" type="button" data-zoom-action="reset" aria-label="Reset TreeSHAP graph zoom" title="Reset zoom">Reset</button>
+            <span class="btn btn-outline-secondary zoom-level" data-zoom-level aria-live="polite">100%</span>
+          </div>
+        </div>
+        <p class="text-secondary small">Feature contributions for the predicted class.</p>
+        <div class="graph-viewport" id="shapGraph">
+          <img class="img-fluid explanation-image zoomable-graph" src="{{ url_for('static', filename='generated/' ~ detail.shap_filename) }}" alt="TreeSHAP waterfall plot">
+        </div>
+        <div class="table-responsive mt-3">
+          <table class="table table-sm">
+            <thead><tr><th>Encoded feature</th><th>SHAP value</th></tr></thead>
+            <tbody>{% for item in detail.shap_features %}<tr><td>{{ item.feature }}</td><td>{{ "%.5f"|format(item.shap_value) }}</td></tr>{% endfor %}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <div class="graph-heading">
+          <h2 class="h5 mb-0">LIME local explanation</h2>
+          <div class="graph-controls btn-group btn-group-sm" role="group" aria-label="LIME graph zoom controls" data-graph-target="limeGraph">
+            <button class="btn btn-outline-secondary" type="button" data-zoom-action="out" aria-label="Zoom out LIME graph" title="Zoom out">-</button>
+            <button class="btn btn-outline-secondary" type="button" data-zoom-action="in" aria-label="Zoom in LIME graph" title="Zoom in">+</button>
+            <button class="btn btn-outline-secondary" type="button" data-zoom-action="reset" aria-label="Reset LIME graph zoom" title="Reset zoom">Reset</button>
+            <span class="btn btn-outline-secondary zoom-level" data-zoom-level aria-live="polite">100%</span>
+          </div>
+        </div>
+        <p class="text-secondary small">Local feature weights for the same flow and predicted class.</p>
+        <div class="graph-viewport" id="limeGraph">
+          <img class="img-fluid explanation-image zoomable-graph" src="{{ url_for('static', filename='generated/' ~ detail.lime_filename) }}" alt="LIME local explanation plot">
+        </div>
+        <div class="table-responsive mt-3">
+          <table class="table table-sm">
+            <thead><tr><th>Feature condition</th><th>Weight</th></tr></thead>
+            <tbody>{% for item in detail.lime_features %}<tr><td>{{ item.feature }}</td><td>{{ "%.5f"|format(item.weight) }}</td></tr>{% endfor %}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card shadow-sm mt-4">
+  <div class="card-body">
+    <h2 class="h5">Uploaded flow features</h2>
+    <div class="table-responsive">
+      <table class="table table-sm mb-0">
+        <tbody>
+        {% for name, value in raw_flow.items() %}
+          <tr><th class="w-25">{{ name }}</th><td>{{ value }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

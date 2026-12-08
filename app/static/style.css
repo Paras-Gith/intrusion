@@ -1,0 +1,85 @@
+:root {
+  --ink: #172b4d;
+  --muted: #64748b;
+  --surface: #ffffff;
+  --page: #f4f7fb;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+}
+
+.card {
+  border: 1px solid #e6ebf2;
+  border-radius: 0.8rem;
+}
+
+.eyebrow {
+  color: #1769aa;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.alert-cell {
+  min-width: 22rem;
+  max-width: 42rem;
+}
+
+.explanation-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.graph-heading {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.graph-controls {
+  flex-shrink: 0;
+}
+
+.zoom-level {
+  min-width: 3.5rem;
+}
+
+.graph-viewport {
+  max-height: 34rem;
+  overflow: auto;
+  padding: 0.25rem;
+}
+
+.zoomable-graph {
+  transform-origin: top left;
+  transition: transform 120ms ease;
+}
+
+.graph-viewport canvas.zoomable-graph {
+  display: block;
+}
+
+.metric-card {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid #e6ebf2;
+  border-radius: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+}
+
+.metric-card span {
+  color: var(--muted);
+}
+
+.metric-card strong {
+  color: var(--ink);
+  font-size: 1.8rem;
+}

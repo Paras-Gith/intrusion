@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}History · Explainable IDS{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <span class="eyebrow">LOCAL SQLITE HISTORY</span>
+  <h1 class="h2 mt-2">Previous uploads</h1>
+</div>
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>File</th><th>Uploaded</th><th>Flows</th><th>Actions</th></tr></thead>
+      <tbody>
+      {% for batch in batches %}
+        <tr>
+          <td>{{ batch.source_filename }}</td>
+          <td>{{ batch.created_at }}</td>
+          <td>
+            {{ "{:,}".format(batch.rows_analyzed) }} analyzed
+            {% if batch.rows_uploaded > batch.rows_analyzed %}
+            of {{ "{:,}".format(batch.rows_uploaded) }} uploaded
+            <div class="small text-warning-emphasis mt-1">
+              A random sample was analyzed to stay within hosting memory limits. Run the app locally for full-file analysis.
+            </div>
+            {% endif %}
+          </td>
+          <td>
+            <div class="d-flex flex-wrap gap-2">
+              <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('batch_results', batch_id=batch.id) }}">View results</a>
+              <form method="post" action="{{ url_for('delete_batch', batch_id=batch.id) }}" onsubmit="return confirm('Delete this upload and all its saved flow records? This cannot be undone.');">
+                <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4" class="text-center text-secondary py-4">Upload history is empty.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

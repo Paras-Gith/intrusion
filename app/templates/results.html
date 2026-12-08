@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Upload results · Explainable IDS{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+  <div>
+    <span class="eyebrow">UPLOAD RESULTS</span>
+    <h1 class="h2 mt-2 mb-1">{{ batch.source_filename }}</h1>
+    <p class="text-secondary mb-0">{{ batch.flow_count }} flow(s) · {{ batch.created_at }}</p>
+    <p class="small text-secondary mt-2 mb-0">Sorted by triage priority; confidence breaks ties. Verify alerts before taking action.</p>
+  </div>
+  <a class="btn btn-outline-primary" href="{{ url_for('upload_page') }}">Analyze another CSV</a>
+</div>
+{% if batch.rows_uploaded > batch.rows_analyzed %}
+<div class="alert alert-warning" role="alert">
+  Your file had {{ "{:,}".format(batch.rows_uploaded) }} flows. The demo analyzed a random sample of {{ "{:,}".format(batch.rows_analyzed) }} to stay within hosting memory limits. Run the app locally for full-file analysis.
+</div>
+{% endif %}
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Row</th><th>Prediction</th><th>Confidence</th><th>Threat level</th><th>Priority</th><th>First response</th><th>Alert</th><th></th></tr></thead>
+      <tbody>
+      {% for flow in flows %}
+        <tr>
+          <td>{{ flow.row_index }}</td>
+          <td><span class="badge text-bg-{{ 'success' if flow.prediction == 'Normal' else 'danger' }}">{{ flow.prediction }}</span></td>
+          <td>{{ "%.2f"|format(flow.confidence * 100) }}%</td>
+          <td><span class="badge text-bg-{{ flow.assessment.badge_class }}">{{ flow.assessment.severity }}</span></td>
+          <td class="text-nowrap">{{ flow.assessment.priority }}</td>
+          <td>{{ flow.assessment.recommended_action }}</td>
+          <td class="alert-cell">{{ flow.alert }}</td>
+          <td><a class="btn btn-sm btn-outline-secondary" href="{{ url_for('flow_detail', flow_id=flow.id) }}">Details</a></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="8" class="text-center text-secondary py-4">No flows in this upload.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% if page_count > 1 %}
+<nav class="mt-3" aria-label="Upload result pages">
+  <ul class="pagination justify-content-center">
+    <li class="page-item {{ 'disabled' if page <= 1 }}">
+      {% if page > 1 %}
+      <a class="page-link" href="{{ url_for('batch_results', batch_id=batch.id, page=page - 1) }}">Previous</a>
+      {% else %}
+      <span class="page-link">Previous</span>
+      {% endif %}
+    </li>
+    <li class="page-item disabled"><span class="page-link">Page {{ page }} of {{ page_count }}</span></li>
+    <li class="page-item {{ 'disabled' if page >= page_count }}">
+      {% if page < page_count %}
+      <a class="page-link" href="{{ url_for('batch_results', batch_id=batch.id, page=page + 1) }}">Next</a>
+      {% else %}
+      <span class="page-link">Next</span>
+      {% endif %}
+    </li>
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}

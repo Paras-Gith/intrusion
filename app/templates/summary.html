@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Summary · Explainable IDS{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <span class="eyebrow">DASHBOARD</span>
+  <h1 class="h2 mt-2">Detection summary</h1>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-6 col-xl-3"><div class="metric-card"><span>Total analyzed flows</span><strong>{{ total_flows }}</strong></div></div>
+  <div class="col-md-6 col-xl-3"><div class="metric-card"><span>Flows classified as attacks</span><strong>{{ attack_flows }}</strong></div></div>
+  <div class="col-md-6 col-xl-3"><div class="metric-card"><span>Critical priority (P1)</span><strong>{{ critical_flows }}</strong></div></div>
+  <div class="col-md-6 col-xl-3"><div class="metric-card"><span>High priority (P2)</span><strong>{{ high_flows }}</strong></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <div class="graph-heading">
+        <h2 class="h5 mb-0">Predictions by class</h2>
+        <div class="graph-controls btn-group btn-group-sm" role="group" aria-label="Class distribution zoom controls" data-graph-target="distributionGraph">
+          <button class="btn btn-outline-secondary" type="button" data-zoom-action="out" aria-label="Zoom out class distribution graph" title="Zoom out">-</button>
+          <button class="btn btn-outline-secondary" type="button" data-zoom-action="in" aria-label="Zoom in class distribution graph" title="Zoom in">+</button>
+          <button class="btn btn-outline-secondary" type="button" data-zoom-action="reset" aria-label="Reset class distribution graph zoom" title="Reset zoom">Reset</button>
+          <span class="btn btn-outline-secondary zoom-level" data-zoom-level aria-live="polite">100%</span>
+        </div>
+      </div>
+      <div class="graph-viewport" id="distributionGraph">
+        <canvas class="zoomable-graph" id="distributionChart" aria-label="Attack class distribution chart"></canvas>
+      </div>
+    </div></div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <div class="graph-heading">
+        <h2 class="h5 mb-0">Attack alerts over time</h2>
+        <div class="graph-controls btn-group btn-group-sm" role="group" aria-label="Alerts over time zoom controls" data-graph-target="alertsGraph">
+          <button class="btn btn-outline-secondary" type="button" data-zoom-action="out" aria-label="Zoom out alerts graph" title="Zoom out">-</button>
+          <button class="btn btn-outline-secondary" type="button" data-zoom-action="in" aria-label="Zoom in alerts graph" title="Zoom in">+</button>
+          <button class="btn btn-outline-secondary" type="button" data-zoom-action="reset" aria-label="Reset alerts graph zoom" title="Reset zoom">Reset</button>
+          <span class="btn btn-outline-secondary zoom-level" data-zoom-level aria-live="polite">100%</span>
+        </div>
+      </div>
+      <p class="small text-secondary">Daily counts for the last 30 days.</p>
+      <div class="graph-viewport" id="alertsGraph">
+        <canvas class="zoomable-graph" id="alertsChart" aria-label="Alerts over time chart"></canvas>
+      </div>
+    </div></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+  new Chart(document.getElementById("distributionChart"), {
+    type: "doughnut",
+    data: {
+      labels: {{ class_names|tojson }},
+      datasets: [{ data: {{ class_counts|tojson }}, backgroundColor: ["#198754", "#dc3545", "#fd7e14", "#6f42c1", "#0dcaf0"] }]
+    },
+    options: { responsive: true, plugins: { legend: { position: "bottom" } } }
+  });
+  new Chart(document.getElementById("alertsChart"), {
+    type: "line",
+    data: {
+      labels: {{ alert_days|tojson }},
+      datasets: [{ label: "Attack flows", data: {{ alert_counts|tojson }}, borderColor: "#dc3545", backgroundColor: "rgba(220,53,69,.12)", fill: true, tension: .25 }]
+    },
+    options: { responsive: true, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+  });
+</script>
+{% endblock %}

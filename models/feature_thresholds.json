@@ -1,0 +1,192 @@
+{
+  "duration": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "src_bytes": {
+    "q25": 0.0,
+    "q75": 280.0,
+    "constant": false
+  },
+  "dst_bytes": {
+    "q25": 0.0,
+    "q75": 537.0,
+    "constant": false
+  },
+  "land": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "wrong_fragment": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "urgent": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "hot": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "num_failed_logins": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "logged_in": {
+    "q25": 0.0,
+    "q75": 1.0,
+    "constant": false
+  },
+  "num_compromised": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "root_shell": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "su_attempted": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "num_root": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "num_file_creations": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "num_shells": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "num_access_files": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "num_outbound_cmds": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "is_host_login": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "is_guest_login": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "count": {
+    "q25": 2.0,
+    "q75": 144.0,
+    "constant": false
+  },
+  "srv_count": {
+    "q25": 2.0,
+    "q75": 18.0,
+    "constant": false
+  },
+  "serror_rate": {
+    "q25": 0.0,
+    "q75": 1.0,
+    "constant": false
+  },
+  "srv_serror_rate": {
+    "q25": 0.0,
+    "q75": 1.0,
+    "constant": false
+  },
+  "rerror_rate": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "srv_rerror_rate": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "same_srv_rate": {
+    "q25": 0.09,
+    "q75": 1.0,
+    "constant": false
+  },
+  "diff_srv_rate": {
+    "q25": 0.0,
+    "q75": 0.06,
+    "constant": false
+  },
+  "srv_diff_host_rate": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "dst_host_count": {
+    "q25": 85.0,
+    "q75": 255.0,
+    "constant": false
+  },
+  "dst_host_srv_count": {
+    "q25": 10.0,
+    "q75": 255.0,
+    "constant": false
+  },
+  "dst_host_same_srv_rate": {
+    "q25": 0.05,
+    "q75": 1.0,
+    "constant": false
+  },
+  "dst_host_diff_srv_rate": {
+    "q25": 0.0,
+    "q75": 0.07,
+    "constant": false
+  },
+  "dst_host_same_src_port_rate": {
+    "q25": 0.0,
+    "q75": 0.06,
+    "constant": false
+  },
+  "dst_host_srv_diff_host_rate": {
+    "q25": 0.0,
+    "q75": 0.02,
+    "constant": false
+  },
+  "dst_host_serror_rate": {
+    "q25": 0.0,
+    "q75": 1.0,
+    "constant": false
+  },
+  "dst_host_srv_serror_rate": {
+    "q25": 0.0,
+    "q75": 1.0,
+    "constant": false
+  },
+  "dst_host_rerror_rate": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  },
+  "dst_host_srv_rerror_rate": {
+    "q25": 0.0,
+    "q75": 0.0,
+    "constant": true
+  }
+}

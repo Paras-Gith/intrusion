@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Upload flows · Explainable IDS{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4 p-md-5">
+        <span class="eyebrow">NETWORK FLOW ANALYSIS</span>
+        <h1 class="h2 mt-2">Upload flows for inspection</h1>
+        <p class="text-secondary">Upload a CSV with the 41 NSL-KDD feature columns. Predictions and plain-English explanations are generated locally.</p>
+        <form action="{{ url_for('upload_csv') }}" method="post" enctype="multipart/form-data" class="mt-4">
+          <label for="file" class="form-label fw-semibold">Flow CSV</label>
+          <input class="form-control form-control-lg" id="file" name="file" type="file" accept=".csv,text/csv" required>
+          <div class="form-text">Optional <code>label</code>/<code>difficulty</code> or <code>attack</code>/<code>level</code> columns are ignored. Up to 25,000 rows; 10 MB maximum.</div>
+          <button class="btn btn-primary mt-4" type="submit">Analyze flows</button>
+        </form>
+      </div>
+    </div>
+    <div class="small text-secondary mt-3">Unseen protocol, service, and flag values are accepted by the fitted encoder.</div>
+  </div>
+</div>
+{% endblock %}

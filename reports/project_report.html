@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Explainable AI-Based Network Intrusion Detection - Major Project Report</title>
+<style>
+@page { size: A4; margin: 18mm 19mm; }
+body { font-family: "Times New Roman", serif; font-size: 11pt; line-height: 1.23; color: #17212b; }
+h1,h2,h3 { color: #163d60; }
+h1 { font-size: 25pt; line-height: 1.18; }
+h2 { font-size: 16pt; margin: 0 0 10pt; padding-bottom: 4pt; border-bottom: 1px solid #6e879d; }
+h3 { font-size: 12pt; margin: 10pt 0 4pt; }
+p { margin: 4pt 0 7pt; text-align: justify; }
+ul,ol { margin: 4pt 0 7pt 22pt; padding: 0; }
+li { margin: 2pt 0; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 9pt; font-size: 9.5pt; }
+th,td { border: 1px solid #8e9ba8; padding: 4pt 5pt; text-align: left; vertical-align: top; }
+th { background: #e7eef4; color: #163d60; }
+.cover { text-align: center; padding-top: 30mm; }
+.cover .kind { font-size: 12pt; letter-spacing: 2pt; color: #315f84; font-weight: bold; }
+.cover h1 { font-size: 29pt; margin: 28mm 0 10pt; }
+.cover .subtitle { font-size: 15pt; color: #435b70; }
+.cover .institution { margin-top: 14mm; font-size: 13pt; font-weight: bold; }
+.cover table { width: 82%; margin: 22mm auto 0; text-align: left; font-size: 11pt; }
+.cover td { border: 0; border-bottom: 1px solid #8797a6; padding: 8pt 4pt; }
+.cover td:first-child { width: 35%; }
+.sheet { page-break-before: always; break-before: page; }
+.center { text-align: center; }
+.right { text-align: right; }
+.callout { border-left: 3px solid #315f84; background: #edf3f7; padding: 7pt 10pt; }
+.small { font-size: 8.5pt; color: #4a5967; }
+.folio { margin-top: 12pt; text-align: right; font-size: 9pt; color: #4a5967; }
+.figure { margin: 5pt 0 8pt; text-align: center; page-break-inside: avoid; }
+.figure img { max-width: 100%; max-height: 100mm; }
+.figure figcaption { font-size: 9pt; color: #46596a; margin-top: 3pt; }
+.image-pair { table-layout: fixed; }
+.image-pair td { width: 50%; text-align: center; vertical-align: middle; }
+.image-pair img { max-width: 100%; max-height: 74mm; }
+.slot { height: 72mm; border: 2px dashed #657f94; background: #f5f8fa; text-align: center; vertical-align: middle; color: #42586b; padding: 10pt; }
+.slot b { display: block; color: #163d60; font-size: 13pt; margin-bottom: 6pt; }
+.slot-caption { margin: 2pt 0 7pt; text-align: center; font-size: 9pt; color: #46596a; }
+.toc { font-size: 8.5pt; margin: 3pt 0 5pt; line-height: 1.05; }
+.contents-toc { font-size: 7.5pt; }
+.toc td { border: 0; border-bottom: 1px dotted #aab4bd; padding: 2pt 4pt; }
+.toc td:last-child { width: 12%; text-align: right; white-space: nowrap; }
+.diagram td { text-align: center; background: #f0f5f8; font-weight: bold; }
+.references p { padding-left: 22pt; text-indent: -22pt; text-align: left; margin-bottom: 7pt; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="kind">MAJOR PROJECT REPORT</div>
+  <h1>Explainable AI-Based<br>Network Intrusion Detection System</h1>
+  <p class="subtitle">Network-flow classification, model explanation, and web-based analysis</p>
+  <p>Submitted in partial fulfilment of the requirements for the award of the degree of</p>
+  <p style="font-size:15pt;font-weight:bold">BACHELOR OF TECHNOLOGY<br>IN<br>COMPUTER SCIENCE AND ENGINEERING</p>
+  <p class="institution">[INSTITUTION NAME]<br>[UNIVERSITY NAME]</p>
+  <table>
+    <tr><td>Submitted by</td><td>[Student name(s) and roll number(s)]</td></tr>
+    <tr><td>Project guide</td><td>[Guide / supervisor name]</td></tr>
+    <tr><td>Department</td><td>Computer Science and Engineering</td></tr>
+    <tr><td>Academic session</td><td>[Academic year]</td></tr>
+  </table>
+</section>
+
+<section class="sheet">
+  <h2 class="center">CERTIFICATE</h2>
+  <p>This is to certify that the project report entitled <b>"Explainable AI-Based Network Intrusion Detection System"</b>, submitted by [student name(s), roll number(s)] to [institution name], in partial fulfilment of the requirements for the award of the degree of Bachelor of Technology in Computer Science and Engineering, is a record of work carried out under my supervision.</p>
+  <p>To the best of my knowledge, the work presented in this report is suitable for submission to the Department of Computer Science and Engineering. The project implements a network-flow classification and explanation workflow using the NSL-KDD dataset, machine-learning classifiers, TreeSHAP, LIME, and a Flask dashboard.</p>
+  <p>The results and figures included in this report are based on the submitted project implementation and its saved experimental outputs. Any operational use of the IDS output requires independent verification; the application is an academic decision-support prototype and does not automatically block network traffic.</p>
+  <p style="margin-top:42mm">Date: ____________________</p>
+  <table style="margin-top:12mm">
+    <tr><td style="width:50%;border:0">____________________________<br>Project Guide / Supervisor<br>Name: [Guide name]</td><td style="border:0">____________________________<br>Head of Department<br>Name: [HOD name]</td></tr>
+  </table>
+  <p class="folio">i</p>
+</section>
+
+<section class="sheet">
+  <h2 class="center">DECLARATION</h2>
+  <p>We hereby declare that the project work presented in this report, entitled <b>"Explainable AI-Based Network Intrusion Detection System"</b>, is our work carried out under the guidance of [guide / supervisor name] in the Department of Computer Science and Engineering, [institution name].</p>
+  <p>We declare that this report has been prepared for the partial fulfilment of the requirements for the award of the Bachelor of Technology degree. It has not been submitted, in whole or in part, to another institution for the award of a degree or diploma. Sources consulted for the technical background and tools are acknowledged in the references.</p>
+  <p>The performance values reported in this document are taken from the project's held-out evaluation outputs. The report distinguishes those measured results from design descriptions and future-work proposals. We understand that model predictions are not proof of an intrusion and that this prototype does not perform automated traffic blocking.</p>
+  <table style="margin-top:12mm;font-size:9.5pt">
+    <tr><th>Candidate name</th><th>Roll number</th><th>Signature</th></tr>
+    <tr><td>[Student 1]</td><td>[Roll number]</td><td></td></tr>
+    <tr><td>[Student 2]</td><td>[Roll number]</td><td></td></tr>
+    <tr><td>[Student 3]</td><td>[Roll number]</td><td></td></tr>
+    <tr><td>[Student 4]</td><td>[Roll number]</td><td></td></tr>
+  </table>
+  <p style="margin-top:8mm">Date: ____________________ &nbsp;&nbsp;&nbsp;&nbsp; Place: ____________________</p>
+  <p class="folio">ii</p>
+</section>
+
+<section class="sheet">
+  <h2 class="center">ACKNOWLEDGEMENT</h2>
+  <p>We express our sincere gratitude to our project guide, [guide / supervisor name], for guidance, feedback, and encouragement throughout the development of this project. The discussions on project scope, experimental design, and presentation helped us organize the work into a complete data-processing, model-evaluation, explainability, and application workflow.</p>
+  <p>We thank the Head of the Department and the faculty members of the Department of Computer Science and Engineering, [institution name], for providing the academic environment and resources needed to complete this project. We are also grateful to the maintainers and authors of the public datasets, open-source libraries, and research papers that informed the implementation and evaluation.</p>
+  <p>We acknowledge the contributions of our classmates, friends, and family members for their support and encouragement during the project. Finally, we thank everyone who reviewed the application and offered suggestions that improved the clarity of its results and advisory warnings.</p>
+  <p>This report is based on the implementation and outputs available in the project workspace. Personal and institutional details on the cover and certificate pages are intentionally left as editable placeholders for completion by the project team.</p>
+  <p style="margin-top:38mm">[Student name(s)]</p>
+  <p>[Department / institution]</p>
+  <p class="folio">iii</p>
+</section>
+
+<section class="sheet">
+  <h2 class="center">ABSTRACT</h2>
+  <p>Network intrusion detection systems help identify traffic patterns associated with malicious activity, but a prediction without an explanation can be difficult for an analyst to assess. This project develops an explainable IDS using the NSL-KDD dataset and presents its analysis through a Flask web dashboard. The implementation covers data validation and preprocessing, binary and five-class classification, model comparison, local and global explanation generation, advisory triage, and SQLite-backed upload history.</p>
+  <p>The dataset contains 25,192 records with 41 flow features and is stratified into 20,153 training records and 5,039 held-out test records. Categorical fields are one-hot encoded and numeric fields standardized; 118 encoded input features result. Decision Tree, Logistic Regression, Random Forest, and XGBoost models are evaluated for Normal-versus-Attack prediction and for Normal, DoS, Probe, R2L, and U2R classification. Selection uses validation macro F1.</p>
+  <p>XGBoost is selected for both tasks. On the test split, the binary model attains 99.80% accuracy and 99.79% Attack-class F1. The five-class model attains 99.78% accuracy and 79.12% macro F1. The difference between accuracy and macro F1 highlights the need to inspect class-specific results, particularly because the dataset contains only 11 U2R records. TreeSHAP and LIME provide explanation plots for individual examples and aggregate feature importance.</p>
+  <p>The dashboard accepts feature-complete CSV files, displays predictions and confidence, prioritizes results for human review, and retains local upload history. Its guidance is advisory: no traffic is blocked automatically. The system demonstrates a reproducible academic workflow on NSL-KDD; performance on live networks and contemporary traffic requires separate validation.</p>
+  <p><b>Keywords:</b> intrusion detection, NSL-KDD, XGBoost, TreeSHAP, LIME, explainable AI, Flask.</p>
+  <p class="folio">iv</p>
+</section>
+
+<section class="sheet">
+  <h2 class="center">CONTENTS</h2>
+  <table class="toc contents-toc">
+    <tr><td>CERTIFICATE</td><td>i</td></tr>
+    <tr><td>DECLARATION</td><td>ii</td></tr>
+    <tr><td>ACKNOWLEDGEMENT</td><td>iii</td></tr>
+    <tr><td>ABSTRACT</td><td>iv</td></tr>
+    <tr><td>CONTENTS</td><td>v</td></tr>
+    <tr><td>LIST OF FIGURES AND TABLES</td><td>vi</td></tr>
+    <tr><td><b>CHAPTER 1: INTRODUCTION</b></td><td>1-3</td></tr>
+    <tr><td>1.1 Background and motivation</td><td>1</td></tr>
+    <tr><td>1.2 Problem statement and objectives</td><td>2</td></tr>
+    <tr><td><b>CHAPTER 2: LITERATURE REVIEW</b></td><td>4-6</td></tr>
+    <tr><td>2.1 Network intrusion detection</td><td>4</td></tr>
+    <tr><td>2.2 Machine learning classifiers and evaluation</td><td>5</td></tr>
+    <tr><td>2.3 Explainable AI, datasets, and research gap</td><td>6</td></tr>
+    <tr><td><b>CHAPTER 3: PROPOSED METHODOLOGY</b></td><td>7-13</td></tr>
+    <tr><td>3.1 Study data and class definitions</td><td>7</td></tr>
+    <tr><td>3.3 Training configuration and model selection</td><td>9</td></tr>
+    <tr><td>3.4 System architecture and workflow</td><td>10</td></tr>
+    <tr><td>3.6 Web application and upload workflow</td><td>12</td></tr>
+    <tr><td><b>CHAPTER 4: RESULT ANALYSIS</b></td><td>14-18</td></tr>
+    <tr><td>4.1 Evaluation protocol and binary results</td><td>14</td></tr>
+    <tr><td>4.2 Five-class performance</td><td>15</td></tr>
+    <tr><td>4.3 Confusion matrix analysis</td><td>16</td></tr>
+    <tr><td>4.5 Application verification and screenshots</td><td>18</td></tr>
+    <tr><td><b>CHAPTER 5: CONCLUSION AND FUTURE SCOPE</b></td><td>19-20</td></tr>
+    <tr><td>5.1 Conclusion and major findings</td><td>19</td></tr>
+    <tr><td>5.2 Limitations and future scope</td><td>20</td></tr>
+    <tr><td><b>REFERENCES</b></td><td>21</td></tr>
+  </table>
+  <p class="small">Page numbers for the main chapters start at 1 after the preliminary pages.</p>
+  <p class="folio">v</p>
+</section>
+
+<section class="sheet">
+  <h2 class="center">LIST OF FIGURES AND TABLES</h2>
+  <h3>List of Figures</h3>
+  <table class="toc">
+    <tr><td>Figure 3.1. Dataset preparation and classification workflow</td><td>7</td></tr>
+    <tr><td>Figure 3.2. End-to-end system architecture</td><td>10</td></tr>
+    <tr><td>Figure 3.3. Upload-to-results application flow</td><td>10</td></tr>
+    <tr><td>Figure 3.4. Upload page screenshot placeholder</td><td>12</td></tr>
+    <tr><td>Figure 3.5. Results table screenshot placeholder</td><td>12</td></tr>
+    <tr><td>Figure 3.6. Flow details screenshot placeholder</td><td>13</td></tr>
+    <tr><td>Figure 4.1. Binary XGBoost confusion matrix</td><td>16</td></tr>
+    <tr><td>Figure 4.2. Five-class XGBoost confusion matrix</td><td>16</td></tr>
+    <tr><td>Figure 4.3. Summary page screenshot placeholder</td><td>18</td></tr>
+    <tr><td>Figure 4.4. Upload-history screenshot placeholder</td><td>18</td></tr>
+  </table>
+  <h3>List of Tables</h3>
+  <table class="toc">
+    <tr><td>Table 3.1. Five-class label mapping and data distribution</td><td>7</td></tr>
+    <tr><td>Table 3.2. Feature groups and preprocessing</td><td>8</td></tr>
+    <tr><td>Table 3.3. Classifier configuration</td><td>9</td></tr>
+    <tr><td>Table 4.1. Binary test performance</td><td>14</td></tr>
+    <tr><td>Table 4.2. Five-class test performance</td><td>15</td></tr>
+    <tr><td>Table 4.3. Application verification cases</td><td>18</td></tr>
+  </table>
+  <p class="folio">vi</p>
+</section>
+
+<section class="sheet">
+  <h2 class="center">CHAPTER 1: INTRODUCTION</h2>
+  <h3>1.1 Background and motivation</h3>
+  <p>Computer networks support essential communication and services, but they are also exposed to reconnaissance, denial-of-service activity, unauthorized access, and attempts to compromise hosts. A network intrusion detection system (NIDS) analyzes traffic or derived flow records and raises alerts when observed behavior appears suspicious. In contrast with a firewall rule that permits or rejects traffic, an IDS primarily provides visibility and evidence for investigation.</p>
+  <p>Rule-based detection can identify known patterns with clear conditions, yet it may miss modified or previously unseen activity. Statistical and machine-learning methods can learn patterns from labeled examples and consider many traffic attributes together. Their output, however, depends on the data and assumptions used during training. A high score on a benchmark dataset does not guarantee that the model will work equally well on a different network, protocol mix, or time period.</p>
+  <p>Operational usefulness also depends on how alerts are presented. Analysts need to know the predicted class, confidence, the flow information considered, and the factors influencing a prediction. Explainable artificial intelligence (XAI) methods can provide local feature contributions for an individual flow and global summaries across a sample. Such explanations can support review, but they do not prove that a feature caused an attack or that the prediction is correct.</p>
+  <p>This project combines classification and explanation in a small web application. It processes the NSL-KDD benchmark, compares four classifiers for two prediction tasks, and provides an interface for CSV analysis and local history. The project is designed as a reproducible academic prototype rather than a production network sensor.</p>
+  <p class="folio">1</p>
+</section>
+
+<section class="sheet">
+  <h3>1.2 Problem statement and objectives</h3>
+  <p><b>Problem statement.</b> A machine-learning IDS can produce accurate labels on benchmark data while remaining difficult to interpret at the level of an individual flow. A practical project should evaluate several algorithms on a held-out split, expose which features influence example predictions, and present results in a form that supports human review. It should also distinguish test metrics from validation model selection and clearly state operational limitations.</p>
+  <h3>Project objectives</h3>
+  <ol>
+    <li>Validate and preprocess the 41 NSL-KDD flow features using a reusable fitted transformer.</li>
+    <li>Train Decision Tree, Logistic Regression, Random Forest, and XGBoost models for binary and five-class targets.</li>
+    <li>Select models using validation macro F1 and report held-out test performance.</li>
+    <li>Generate aggregate and per-flow explanations using TreeSHAP and LIME.</li>
+    <li>Generate concise rule-based alerts from explanation outputs.</li>
+    <li>Develop a Flask application for CSV upload, prioritized results, details, history, and summary charts.</li>
+    <li>Communicate the limits of benchmark performance, confidence, and advisory triage.</li>
+  </ol>
+  <h3>Research questions</h3>
+  <p>The work addresses three practical questions: how do the selected classifier families compare on binary versus five-class prediction; how can feature contributions be shown for a local prediction and for a broader sample; and how can a browser-based workflow expose results without implying that alerts are confirmed incidents?</p>
+  <p>Success is measured through reproducible preprocessing, comparison on a held-out test set, presence of global and local explanation artifacts, and functioning dashboard paths for upload and review. Automated mitigation is explicitly outside the project objectives.</p>
+  <p class="folio">2</p>
+</section>
+
+<section class="sheet">
+  <h3>1.3 Scope, significance, and report organization</h3>
+  <p><b>Scope.</b> The implemented classifier uses the included NSL-KDD 20% training file and its 41 flow-feature columns. The system evaluates a binary Normal/Attack task and a five-class Normal/DoS/Probe/R2L/U2R task. The web application analyzes uploaded, headered CSV files that contain the required features. Optional label or difficulty metadata is ignored for prediction. The app persists upload and flow records locally in SQLite and stores generated explanation images for details pages.</p>
+  <p><b>Significance.</b> The project joins model evaluation to a working demonstration interface. It makes input requirements explicit, keeps the preprocessing transformation consistent between training and inference, and supplies interpretable visual aids. Priority ordering can help users review likely high-severity classes first, while advisory text warns that class-based guidance is not incident confirmation.</p>
+  <p><b>Boundaries.</b> This prototype does not capture packets, monitor a live interface, correlate alerts with endpoint telemetry, authenticate dashboard users, or enforce firewall actions. Its results reflect the benchmark split and saved artifacts. Users should not upload sensitive operational traffic to a public demo.</p>
+  <p><b>Report organization.</b> Chapter 1 presents motivation, problem, objectives, and scope. Chapter 2 reviews NIDS concepts, classifiers, evaluation, and explainability. Chapter 3 describes the dataset, transformations, training, architecture, explanations, and dashboard. Chapter 4 presents held-out metrics, confusion matrices, XAI observations, and application verification. Chapter 5 summarizes findings, limitations, and future work.</p>
+  <p class="folio">3</p>
+</section>
+
+<section class="sheet">
+  <h2 class="center">CHAPTER 2: LITERATURE REVIEW</h2>
+  <h3>2.1 Network intrusion detection</h3>
+  <p>Intrusion detection is commonly divided into host-based and network-based approaches. A host-based system observes events on an endpoint, while a NIDS analyzes network packets, sessions, or summarized flows. Detection approaches are also described as signature-based, anomaly-based, or hybrid. Signature systems compare observations with known patterns and can be transparent to operators, but require maintained rules. Anomaly systems learn or specify expected behavior and flag deviations, which can help identify novel patterns but may produce false alarms when normal behavior changes.</p>
+  <p>Machine-learning systems learn a decision function from labeled traffic data. Supervised classification assumes that examples and labels represent the task of interest. The model may exploit dataset artifacts, class imbalance, or acquisition-specific features rather than general attack behavior. Consequently, evaluation must keep a held-out test set separate from model selection, report class-sensitive measures, and state the dataset used.</p>
+  <p>The KDD Cup 1999 data set was widely used in early IDS research. Tavallaee et al. analyzed its limitations and introduced NSL-KDD to reduce some redundant records and improve evaluation practice. NSL-KDD remains useful for reproducible educational comparisons, but it is an older benchmark. Its attack taxonomy and feature distribution do not represent all current network environments. A strong benchmark result should therefore be treated as evidence about that benchmark split, not as a deployment guarantee.</p>
+  <p>This project uses precomputed flow features rather than packet payloads. The design is appropriate for comparing classifiers on tabular data, but it does not assess packet parsing, sensor placement, encrypted application content, or real-time capture.</p>
+  <p class="folio">4</p>
+</section>
+
+<section class="sheet">
+  <h3>2.2 Machine-learning classifiers and evaluation</h3>
+  <p>A Decision Tree recursively partitions feature space and can represent nonlinear interactions. It is relatively interpretable as a model family, but individual trees may overfit without constraints. Logistic Regression estimates class probabilities from a linear decision function and offers a useful baseline; its ability to represent complex interactions depends on feature transformation. Random Forest aggregates many decision trees trained with sampling and feature randomness, often reducing variance. XGBoost builds an ensemble of boosted trees sequentially, optimizing a regularized objective and capturing nonlinear relationships in structured data.</p>
+  <p>Accuracy is the fraction of correct predictions and is easy to understand, but it can be misleading when classes are imbalanced. Precision measures the proportion of positive predictions that are correct; recall measures the proportion of actual positives found. F1 is the harmonic mean of precision and recall. Macro-averaging computes a metric per class and assigns equal weight to each class, whereas micro-averaging aggregates counts. The false-positive rate measures false alarms relative to actual negatives; in multiclass tasks it can be computed one-versus-rest and averaged.</p>
+  <p>Model selection and final evaluation serve different purposes. A validation set supports selection among candidate models; the held-out test set estimates performance after that choice. Reusing the test set for repeated tuning can bias the final estimate. This project uses validation macro F1 for model selection and reports the saved models' metrics on one held-out split.</p>
+  <table>
+    <tr><th>Measure</th><th>Interpretation</th><th>Use in this project</th></tr>
+    <tr><td>Accuracy</td><td>Fraction of all predictions that are correct</td><td>Overall summary</td></tr>
+    <tr><td>Precision</td><td>Correct positive predictions among positive predictions</td><td>Attack quality; macro in five-class task</td></tr>
+    <tr><td>Recall</td><td>Detected positives among actual positives</td><td>Attack coverage; macro in five-class task</td></tr>
+    <tr><td>Macro F1</td><td>Equal-weight average of per-class F1</td><td>Validation selection and test comparison</td></tr>
+  </table>
+  <p class="folio">5</p>
+</section>
+
+<section class="sheet">
+  <h3>2.3 Explainable AI, datasets, and research gap</h3>
+  <p>Explainability methods aim to describe aspects of a model's behavior in human-readable form. SHAP assigns feature contributions based on Shapley-value concepts; TreeSHAP provides efficient computations for supported tree models. Global importance can aggregate the magnitude of contributions across observations, while a local waterfall plot shows how feature contributions move a model output from a baseline toward a selected prediction. LIME approximates a model locally around one observation with a simpler interpretable surrogate. Both methods depend on sampling and representation choices; their output should be read as an explanation of the model, not as causal proof.</p>
+  <p>Ribeiro, Singh, and Guestrin introduced LIME as a model-agnostic method for explaining individual predictions. Lundberg and Lee presented SHAP as a unified framework for feature attribution, with later work supporting exact tree-model explanations. These methods are complementary in the project: TreeSHAP is used for global and local tree-model views, while LIME supplies a separate local explanation for an example flow.</p>
+  <p>Research on IDS datasets emphasizes that dataset quality and evaluation design influence results. NSL-KDD provides an accessible labeled benchmark but is not a substitute for contemporary deployment data. The dataset used here is particularly imbalanced at the five-class level: the U2R group has only 11 rows before splitting. A high accuracy score therefore cannot establish reliable detection of rare classes.</p>
+  <p><b>Research gap addressed.</b> The project is an educational integration rather than a new detection algorithm. It combines comparable binary and five-class model evaluation, explanations, plain-language alerts, and a dashboard in a single reproducible workflow. Its contribution is the end-to-end demonstration and explicit communication of limitations. Testing on recent, independent traffic and operational analyst studies remains future work.</p>
+  <p class="folio">6</p>
+</section>
+
+<section class="sheet">
+  <h2 class="center">CHAPTER 3: PROPOSED METHODOLOGY</h2>
+  <h3>3.1 Study data and class definitions</h3>
+  <p>The experiments use the project's included <i>KDDTrain+_20Percent.txt</i> file, a headerless NSL-KDD record set. Each row has 41 input features followed by an attack label and difficulty value. The loader validates the expected 43-column schema, rejects missing values, normalizes label spelling, and checks that every attack name has a defined group mapping.</p>
+  <table>
+    <tr><th>Target class</th><th>Example source labels</th><th>Rows</th><th>Approx. share</th></tr>
+    <tr><td>Normal</td><td>normal</td><td>13,449</td><td>53.39%</td></tr>
+    <tr><td>DoS</td><td>neptune, smurf, back, teardrop, pod</td><td>9,234</td><td>36.65%</td></tr>
+    <tr><td>Probe</td><td>ipsweep, satan, portsweep, nmap</td><td>2,289</td><td>9.09%</td></tr>
+    <tr><td>R2L</td><td>warezclient, guess_passwd, imap and related</td><td>209</td><td>0.83%</td></tr>
+    <tr><td>U2R</td><td>buffer_overflow, rootkit and related</td><td>11</td><td>0.04%</td></tr>
+  </table>
+  <p>The binary target maps Normal to 0 and every attack to 1. The five-class target maps known attack names to DoS, Probe, R2L, or U2R, with normal traffic retained as Normal. This grouping reduces the label space while preserving broad attack categories. Since the rarest categories have very few examples, their metrics are subject to high uncertainty and should not be inferred from total accuracy alone.</p>
+  <p class="folio">7</p>
+</section>
+
+<section class="sheet">
+  <h3>3.2 Data preparation and feature processing</h3>
+  <p>The 41 input features comprise connection duration, protocol/service/flag categories, byte counts, login and privilege indicators, connection counts, and host/service error and rate statistics. The project treats <i>protocol_type</i>, <i>service</i>, and <i>flag</i> as categorical features. Other columns are processed as numeric values. The label and difficulty fields are excluded from model input.</p>
+  <table>
+    <tr><th>Feature group</th><th>Examples</th><th>Transformation</th></tr>
+    <tr><td>Categorical connection data</td><td>protocol_type, service, flag</td><td>One-hot encoding; unseen inference categories ignored by encoder</td></tr>
+    <tr><td>Volume and connection counts</td><td>duration, src_bytes, dst_bytes, count</td><td>StandardScaler fitted on training records</td></tr>
+    <tr><td>Login and privilege indicators</td><td>logged_in, root_shell, num_failed_logins</td><td>Numeric scaling</td></tr>
+    <tr><td>Rate and error indicators</td><td>serror_rate, same_srv_rate, dst_host_rerror_rate</td><td>Numeric scaling</td></tr>
+  </table>
+  <p>A scikit-learn column transformer fits the one-hot encoder and standard scaler on the training partition, then reuses that fitted transformer for test and uploaded data. This prevents test-set information from influencing preprocessing parameters and helps keep training and inference transformations consistent. The encoded matrix has 118 columns in the saved project artifacts.</p>
+  <p>The upload path requires the exact 41 feature names, strips surrounding header whitespace, validates missing and unexpected columns, and selects columns in the expected order before transformation. Optional metadata fields such as label, difficulty, attack, or level are permitted but are not model features. Inputs with missing feature values or invalid schemas are rejected with an explicit error.</p>
+  <p>Figure 3.1 shows the processing sequence from raw rows through the saved preprocessor to binary and multiclass targets. Class mapping is performed before stratified splitting so that each partition preserves the broad class distribution as far as the available rare samples allow.</p>
+  <p class="folio">8</p>
+</section>
+
+<section class="sheet">
+  <h3>3.3 Training configuration and model selection</h3>
+  <p>The 25,192 records are stratified into an 80% training partition (20,153 rows) and a 20% held-out test partition (5,039 rows), with random seed 42. A second stratified split is made within the training partition for validation, also using seed 42. Each of four algorithms is trained for both prediction tasks. Candidate models are ranked on validation macro F1, then final saved models are fit on the training partition. The held-out test set is used for reporting rather than model selection.</p>
+  <table>
+    <tr><th>Algorithm</th><th>Implementation</th><th>Notable configuration</th></tr>
+    <tr><td>Decision Tree</td><td>scikit-learn</td><td>Deterministic seed 42</td></tr>
+    <tr><td>Logistic Regression</td><td>scikit-learn</td><td>Maximum 1,000 iterations</td></tr>
+    <tr><td>Random Forest</td><td>scikit-learn</td><td>200 trees; parallel CPU jobs</td></tr>
+    <tr><td>XGBoost</td><td>XGBoost classifier</td><td>Histogram tree method; learning rate 0.1; task-specific estimator/depth settings</td></tr>
+  </table>
+  <p>For binary XGBoost, the configuration uses 250 estimators and maximum depth 6 with a binary logistic objective. For five-class XGBoost, it uses 100 estimators, maximum depth 5, and a multiclass probability objective with five classes. Both use subsampling and column sampling. XGBoost class identifiers are encoded for training and decoded for metrics and presentation.</p>
+  <p>The selected models and validation scores are stored separately from evaluation metrics. The best binary and five-class models are persisted alongside the candidate classifiers. The saved transformation pipeline and feature names support downstream explanation and application inference.</p>
+  <p class="folio">9</p>
+</section>
+
+<section class="sheet">
+  <h3>3.4 System architecture and workflow</h3>
+  <p>The implementation is divided into data preparation, model training/evaluation, explainability and rule generation, and web presentation. The offline stages create reusable model and preprocessing artifacts. At inference time, the Flask application loads the saved artifacts, validates an uploaded CSV, transforms features, predicts classes and confidence, and prepares results for review.</p>
+  <table class="diagram">
+    <tr><td>NSL-KDD records</td><td>Schema validation</td><td>Stratified split</td></tr>
+    <tr><td colspan="3">↓ Label mapping, one-hot encoding, numeric scaling</td></tr>
+    <tr><td>Candidate models</td><td>Validation macro F1</td><td>Held-out evaluation</td></tr>
+    <tr><td colspan="3">↓ Save models, metrics, and confusion matrices</td></tr>
+    <tr><td>TreeSHAP / LIME</td><td>Rule alert</td><td>Flask dashboard</td></tr>
+  </table>
+  <p><b>Figure 3.1.</b> Dataset preparation and model-development workflow.</p>
+  <h3>Inference workflow</h3>
+  <table class="diagram">
+    <tr><td>CSV upload</td><td>Feature/schema validation</td><td>Saved transformer</td></tr>
+    <tr><td colspan="3">↓ Binary/five-class prediction and confidence</td></tr>
+    <tr><td>Priority assessment</td><td>Alert text</td><td>SQLite history</td></tr>
+    <tr><td colspan="3">↓ User opens flow details</td></tr>
+    <tr><td>TreeSHAP waterfall</td><td>LIME chart</td><td>Human review</td></tr>
+  </table>
+  <p><b>Figure 3.2.</b> Application analysis and review flow. The application does not send an automated block command.</p>
+  <p class="folio">10</p>
+</section>
+
+<section class="sheet">
+  <h3>3.5 Explanation and alert-generation methods</h3>
+  <p>TreeSHAP is applied to the selected tree model to estimate feature contributions to the predicted class. For global analysis, absolute SHAP magnitudes are averaged across sampled rows and classes, and class-specific summary plots show contribution patterns. For an individual flow, a waterfall chart compares the model's baseline output with the flow-specific feature contributions. The detail page also lists leading encoded feature contributions.</p>
+  <p>LIME explains one flow by generating nearby perturbations, querying the classifier, and fitting a locally weighted interpretable surrogate. Its chart displays feature conditions and their local weights for the selected class. Because TreeSHAP and LIME use different explanation procedures, agreement can be informative, but disagreement is not automatically an implementation defect. Perturbation quality and feature dependence affect local explanations.</p>
+  <p>The report-generation run records explanation timing and a masking sensitivity check. The masking check changes the top three SHAP features for a sample of flows and counts prediction changes. This indicates sensitivity under that specific test; it is not proof of explanation faithfulness or stability across datasets.</p>
+  <p>A rule-generation module converts the leading explanation features into a short plain-English alert. It describes whether selected feature conditions support or weigh against the predicted class. The result is a concise explanation aid, not a second independently trained detector. The alert retains predicted class and confidence context.</p>
+  <p>All explanations and alerts should be interpreted with the raw flow fields and applicable operational evidence. Encoded feature names may be less intuitive than original fields, and feature attribution describes model output rather than causal attack mechanics.</p>
+  <p class="folio">11</p>
+</section>
+
+<section class="sheet">
+  <h3>3.6 Web application and upload workflow</h3>
+  <p>The Flask application provides an upload form and accepts CSV files with all 41 feature columns. File size is limited to 10 MB and the application caps input at 25,000 rows. Uploaded flow records are validated before inference. The results page shows predicted class, model confidence, threat level, priority, first-response guidance, and alert text. Results are ordered by triage priority, with confidence used to break ties, and are paginated for review.</p>
+  <p>The interface retains explanatory context near results: model output is advisory and should be verified before action. A user can open a flow detail page to inspect raw features, the TreeSHAP waterfall, LIME chart, and top feature contributions. The upload history page lists previous batches and offers batch-level deletion. A summary page reports class distribution, daily attack-alert counts, and priority totals.</p>
+  <table>
+    <tr><td class="slot"><b>PASTE SCREENSHOT A1 HERE</b>Upload page<br>Capture the project title and CSV upload control.</td></tr>
+  </table>
+  <p class="slot-caption">Figure 3.3. Upload page (replace this frame with a screenshot).</p>
+  <table>
+    <tr><td class="slot" style="height:58mm"><b>PASTE SCREENSHOT A2 HERE</b>Results page<br>Show predictions, confidence, priority, and alert text.</td></tr>
+  </table>
+  <p class="slot-caption">Figure 3.4. Prioritized analysis results (paste a screenshot here).</p>
+  <p class="folio">12</p>
+</section>
+
+<section class="sheet">
+  <h3>3.7 Flow details, history, and operational safeguards</h3>
+  <p>Each analyzed upload is recorded in the local SQLite database. Batch metadata links the original filename and upload time to per-flow predictions and assessment fields. The history page provides navigation back to results and a user-initiated delete action for an individual batch. Generated charts are stored as application assets and served on the matching flow-detail page.</p>
+  <p>On a hosted demo, resource limits may reduce the number of rows analyzed per upload; where configured, a deterministic sample is selected, and the results page communicates that sampling occurred. For full-file analysis within the local application limits, the project can run locally. Hosting filesystems may be ephemeral, so the public demo is not a durable storage service.</p>
+  <table>
+    <tr><td class="slot"><b>PASTE SCREENSHOT A3 HERE</b>Flow details page<br>Include the prediction, advisory alert, TreeSHAP plot, and LIME plot.</td></tr>
+  </table>
+  <p class="slot-caption">Figure 3.5. Per-flow details and explanation panels (paste a screenshot here).</p>
+  <p><b>Operational safeguards.</b> The system only analyzes the submitted feature rows; it does not inspect raw packets or execute response actions. Class-based priorities (Critical/P1 for U2R and R2L; High/P2 for DoS; Medium/P3 for Probe; Informational/P4 for Normal) are triage labels, not incident severity determinations. Public-demo users should avoid uploading real traffic, credentials, personal information, or other sensitive material.</p>
+  <p class="folio">13</p>
+</section>
+
+<section class="sheet">
+  <h2 class="center">CHAPTER 4: RESULT ANALYSIS</h2>
+  <h3>4.1 Evaluation protocol and binary results</h3>
+  <p>Every saved candidate model is evaluated on the same held-out test partition. Binary precision, recall, and F1 refer to the Attack class; accuracy considers both Normal and Attack records. The false-positive rate is the proportion of Normal test records classified as Attack. Model selection uses validation macro F1 and is not based on test metrics.</p>
+  <table>
+    <tr><th>Binary model</th><th>Validation macro F1</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>FPR</th></tr>
+    <tr><td>Decision Tree</td><td>0.9960</td><td>99.70%</td><td>99.58%</td><td>99.79%</td><td>99.68%</td><td>0.372%</td></tr>
+    <tr><td>Logistic Regression</td><td>0.9716</td><td>97.36%</td><td>97.72%</td><td>96.59%</td><td>97.15%</td><td>1.970%</td></tr>
+    <tr><td>Random Forest</td><td>0.9973</td><td>99.72%</td><td>99.96%</td><td>99.45%</td><td>99.70%</td><td>0.037%</td></tr>
+    <tr><td><b>XGBoost (selected)</b></td><td><b>0.9978</b></td><td><b>99.80%</b></td><td><b>99.91%</b></td><td><b>99.66%</b></td><td><b>99.79%</b></td><td>0.074%</td></tr>
+  </table>
+  <p>XGBoost has the highest validation macro F1 and the strongest held-out accuracy and F1 among the binary candidates. Random Forest records a lower test false-positive rate in this split, while XGBoost has slightly higher test recall. Selection reflects the predefined validation criterion, not a claim that one model is best under every operational cost function.</p>
+  <p>The reported percentages are rounded from saved metrics. Small differences in rounded values may not reproduce the exact underlying score. Threshold selection and calibration were not separately optimized in this project.</p>
+  <p class="folio">14</p>
+</section>
+
+<section class="sheet">
+  <h3>4.2 Five-class performance and class imbalance</h3>
+  <p>The five-class task distinguishes Normal, DoS, Probe, R2L, and U2R. Precision, recall, and F1 are macro-averaged so each category contributes equally to those metrics. Overall accuracy is high for all tree-based models, while macro F1 is substantially lower. This reflects the challenge of correctly identifying minority categories and demonstrates why accuracy alone is insufficient.</p>
+  <table>
+    <tr><th>Five-class model</th><th>Validation macro F1</th><th>Accuracy</th><th>Macro precision</th><th>Macro recall</th><th>Macro F1</th><th>Macro FPR</th></tr>
+    <tr><td>Decision Tree</td><td>0.7785</td><td>99.50%</td><td>78.95%</td><td>77.76%</td><td>78.33%</td><td>0.156%</td></tr>
+    <tr><td>Logistic Regression</td><td>0.8995</td><td>98.77%</td><td>75.29%</td><td>76.29%</td><td>75.75%</td><td>0.428%</td></tr>
+    <tr><td>Random Forest</td><td>0.9163</td><td>99.68%</td><td>79.38%</td><td>77.73%</td><td>78.52%</td><td>0.132%</td></tr>
+    <tr><td><b>XGBoost (selected)</b></td><td><b>0.9194</b></td><td><b>99.78%</b></td><td><b>79.89%</b></td><td><b>78.41%</b></td><td><b>79.12%</b></td><td>0.085%</td></tr>
+  </table>
+  <p>XGBoost has the highest validation macro F1 and the highest test macro F1 among the four models. The dataset includes 13,449 Normal, 9,234 DoS, 2,289 Probe, 209 R2L, and 11 U2R records before splitting. The extremely small U2R count constrains the strength of any conclusion about that class and can make per-class estimates unstable.</p>
+  <p>For model assessment, class-wise recall and confusion patterns should be considered alongside macro averages. For deployment research, larger and more representative rare-class samples, independent datasets, and cost-sensitive analysis would be needed.</p>
+  <p class="folio">15</p>
+</section>
+
+<section class="sheet">
+  <h3>4.3 Confusion matrix analysis</h3>
+  <p>A confusion matrix shows the true class on one axis and the predicted class on the other. Diagonal cells represent correct assignments; off-diagonal cells show errors between classes. The binary matrix helps examine false alarms and missed attacks. The five-class matrix reveals which attack groups are confused with Normal traffic or with each other.</p>
+  <table class="image-pair">
+    <tr>
+      <td><img src="file:///C:/Users/Asus/Desktop/cyber/reports/figures/xgboost_binary_confusion_matrix.png"><br><span class="small">Figure 4.1. Binary XGBoost test confusion matrix.</span></td>
+      <td><img src="file:///C:/Users/Asus/Desktop/cyber/reports/figures/xgboost_five_class_confusion_matrix.png"><br><span class="small">Figure 4.2. Five-class XGBoost test confusion matrix.</span></td>
+    </tr>
+  </table>
+  <p>The matrices are generated from held-out predictions. In the binary matrix, Normal-to-Attack errors contribute to false positives and Attack-to-Normal errors reduce recall. In the five-class matrix, supports differ markedly; read counts alongside class-wise metrics. Benchmark confusion matrices do not guarantee performance on future traffic, particularly for the rare U2R class.</p>
+  <p class="folio">16</p>
+</section>
+
+<section class="sheet">
+  <h3>4.4 Explainability, latency, and sensitivity</h3>
+  <p>The project generates a global TreeSHAP feature-importance plot by averaging absolute contributions over sampled rows and model classes. The chart provides an aggregate view of which encoded inputs influence predictions in the evaluated sample. It does not show that those features cause attacks, nor that the same ranking applies to a different network.</p>
+  <p>The local TreeSHAP waterfall and LIME chart explain one example flow. Positive or negative contribution direction is relative to the selected class and the model's output representation. These plots are useful for inspecting a case, but an analyst should also check raw feature values, class confidence, and corroborating evidence.</p>
+  <table>
+    <tr><th>Explanation view</th><th>Project output</th><th>How to interpret</th></tr>
+    <tr><td>Global TreeSHAP</td><td>Mean absolute feature contributions and class summaries</td><td>Aggregate model contribution patterns over sampled records</td></tr>
+    <tr><td>Local TreeSHAP</td><td>Per-flow waterfall and leading feature contributions</td><td>Contribution direction for the selected class on one flow</td></tr>
+    <tr><td>Local LIME</td><td>Per-flow feature conditions and local weights</td><td>Local surrogate explanation around one example input</td></tr>
+  </table>
+  <p>The project saves its generated TreeSHAP and LIME plots under <i>reports/xai</i>. The example flow is illustrative, not a confirmed security incident. Explanations are model descriptions and should be checked against raw features and independent evidence.</p>
+  <p class="folio">17</p>
+</section>
+
+<section class="sheet">
+  <h3>4.5 Application verification and screenshots</h3>
+  <p>The application is advisory and does not execute response actions. Verification covers valid and invalid uploads, prediction display, flow details, history, and summary charts.</p>
+  <table style="font-size:8.5pt">
+    <tr><th>Verification area</th><th>Expected behavior</th><th>Evidence in project</th></tr>
+    <tr><td>Input validation</td><td>Accept required feature columns; report invalid or missing inputs</td><td>Upload handling and tests</td></tr>
+    <tr><td>Prediction results</td><td>Show predicted class, confidence, triage, and alert text</td><td>Results page</td></tr>
+    <tr><td>Flow detail</td><td>Display raw features and SHAP/LIME views</td><td>Detail page and generated images</td></tr>
+    <tr><td>History</td><td>Persist and list upload batches; support per-batch deletion</td><td>SQLite history and tests</td></tr>
+    <tr><td>Summary</td><td>Show prediction distribution and alert summaries</td><td>Summary dashboard</td></tr>
+  </table>
+  <table>  <tr><td class="slot" style="height:42mm"><b>PASTE SCREENSHOT A4 HERE</b>Summary dashboard<br>Show class distribution and alerts over time.</td></tr></table>
+  <p class="slot-caption">Figure 4.3. Summary page (replace this frame with a local screenshot).</p>
+  <table><tr><td class="slot" style="height:38mm"><b>PASTE SCREENSHOT A5 HERE</b>Upload history<br>Show saved batches and history actions.</td></tr></table>
+  <p class="slot-caption">Figure 4.4. History page (paste screenshot here).</p>
+  <p class="folio">18</p>
+</section>
+
+<section class="sheet">
+  <h2 class="center">CHAPTER 5: CONCLUSION AND FUTURE SCOPE</h2>
+  <h3>5.1 Conclusion and major findings</h3>
+  <p>This project implements an end-to-end explainable network intrusion detection prototype based on NSL-KDD flow records. It validates the dataset schema, maps attack labels into binary and five-class targets, fits a preprocessing pipeline without using test data, compares four classifier families, generates evaluation artifacts, and exposes predictions through a Flask application.</p>
+  <p>XGBoost is selected by validation macro F1 for both the binary and five-class tasks. Its held-out binary performance is 99.80% accuracy and 99.79% Attack-class F1. Its held-out five-class performance is 99.78% accuracy and 79.12% macro F1. This difference reinforces the value of macro metrics and class-wise inspection when data are imbalanced. In this dataset, U2R has only 11 examples, so results for rare classes need especially cautious interpretation.</p>
+  <p>TreeSHAP and LIME provide global and local explanation views. The dashboard links predictions to alert text, priority guidance, detail visualizations, and upload history. The application is advisory and does not perform automated mitigation. The project therefore demonstrates how a predictive model and its explanations can be presented for human review, while keeping the distinction between an alert and a verified incident visible.</p>
+  <p>The principal contribution is an integrated and reproducible academic workflow, not a claim of production readiness or a new state-of-the-art detector. The current benchmark results justify further testing, not direct operational deployment.</p>
+  <p class="folio">19</p>
+</section>
+
+<section class="sheet">
+  <h3>5.2 Limitations and future scope</h3>
+  <p><b>Limitations.</b> Evaluation is limited to one NSL-KDD split and a historical benchmark distribution. The rarest attack group has very few samples. The evaluation does not establish generalization to contemporary traffic, other networks, or a changing threat landscape. Explanation methods are approximate or model-derived descriptions, not causal evidence. Timing values depend on the machine and measurement setup. The prototype does not capture packets, authenticate users, or apply network controls.</p>
+  <h3>Future scope</h3>
+  <ol>
+    <li>Evaluate on recent, independent, and time-separated network-flow datasets; document feature compatibility and distribution shifts.</li>
+    <li>Collect or curate sufficient rare-class examples and report per-class precision, recall, confidence intervals, and calibration.</li>
+    <li>Study threshold choices against explicit operational costs for false positives and missed attacks.</li>
+    <li>Test explanation stability, perturbation validity, and agreement across explanation methods.</li>
+    <li>Conduct usability testing with analysts to assess whether plots and alert wording improve review quality.</li>
+    <li>Before any operational deployment, add authentication, authorization, privacy safeguards, retention controls, audit trails, and security testing.</li>
+  </ol>
+  <p><b>Final conclusion.</b> An explainable classifier can help structure investigation, but responsible use requires calibrated expectations, representative data, independent validation, and human oversight. The dashboard should remain a decision-support aid until these requirements are met.</p>
+  <p class="folio">20</p>
+</section>
+
+<section class="sheet references">
+  <h2 class="center">REFERENCES</h2>
+  <p>[1] M. Tavallaee, E. Bagheri, W. Lu, and A. A. Ghorbani, "A Detailed Analysis of the KDD CUP 99 Data Set," in <i>Proceedings of the IEEE Symposium on Computational Intelligence for Security and Defense Applications</i>, 2009.</p>
+  <p>[2] N. Moustafa and J. Slay, "UNSW-NB15: a comprehensive data set for network intrusion detection systems," in <i>Military Communications and Information Systems Conference</i>, 2015.</p>
+  <p>[3] I. Sharafaldin, A. H. Lashkari, and A. A. Ghorbani, "Toward generating a new intrusion detection dataset and intrusion traffic characterization," in <i>Proceedings of the International Conference on Information Systems Security and Privacy</i>, 2018.</p>
+  <p>[4] L. Breiman, "Random Forests," <i>Machine Learning</i>, vol. 45, pp. 5-32, 2001.</p>
+  <p>[5] J. R. Quinlan, "Induction of Decision Trees," <i>Machine Learning</i>, vol. 1, pp. 81-106, 1986.</p>
+  <p>[6] T. Chen and C. Guestrin, "XGBoost: A Scalable Tree Boosting System," in <i>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</i>, 2016.</p>
+  <p>[7] C. Cortes and V. Vapnik, "Support-vector networks," <i>Machine Learning</i>, vol. 20, pp. 273-297, 1995.</p>
+  <p>[8] M. T. Ribeiro, S. Singh, and C. Guestrin, "Why Should I Trust You? Explaining the Predictions of Any Classifier," in <i>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</i>, 2016.</p>
+  <p>[9] S. M. Lundberg and S.-I. Lee, "A Unified Approach to Interpreting Model Predictions," in <i>Advances in Neural Information Processing Systems</i>, 2017.</p>
+  <p>[10] scikit-learn developers, "scikit-learn: Machine Learning in Python," software documentation and project resources, accessed 2026.</p>
+  <p>[11] S. M. Lundberg et al., "From local explanations to global understanding with explainable AI for trees," <i>Nature Machine Intelligence</i>, vol. 2, pp. 56-67, 2020.</p>
+  <p>[12] M. T. Ribeiro, S. Singh, and C. Guestrin, "Local Interpretable Model-Agnostic Explanations (LIME)," software and project documentation, accessed 2026.</p>
+  <p>[13] SHAP developers, "SHAP: Explain any machine learning model in Python," software documentation, accessed 2026.</p>
+  <p>[14] Flask developers, "Flask Documentation," Pallets Projects, accessed 2026.</p>
+  <p>[15] A. Géron, <i>Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow</i>, 3rd ed., O'Reilly Media, 2022.</p>
+  <p class="small">The project dataset, saved models, metrics, and source files are the primary implementation references for the reported experiment. Bibliographic metadata should be checked against the institution's preferred citation style before submission.</p>
+  <p class="folio">21</p>
+</section>
+
+</body>
+</html>

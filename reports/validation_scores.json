@@ -1,0 +1,14 @@
+{
+  "binary": {
+    "decision_tree": 0.9960135328248141,
+    "logistic_regression": 0.9715830443407754,
+    "random_forest": 0.9972579182626997,
+    "xgboost": 0.9977569396592099
+  },
+  "five_class": {
+    "decision_tree": 0.7785323951267336,
+    "logistic_regression": 0.8995154676602496,
+    "random_forest": 0.9162743950420829,
+    "xgboost": 0.9194129693489982
+  }
+}
